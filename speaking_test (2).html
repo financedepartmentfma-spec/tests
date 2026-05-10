@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking Placement Test</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf7f2;
+    --accent: #c8553d;
+    --accent-soft: #f3a261;
+    --muted: #6b7280;
+    --line: #e5e0d5;
+    --success: #2d6a4f;
+    --warn: #c8553d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 20px;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(200, 85, 61, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(243, 162, 97, 0.05) 0%, transparent 50%);
+  }
+  .container {
+    max-width: 760px;
+    margin: 40px auto;
+    background: white;
+    border: 1px solid var(--line);
+    box-shadow: 0 20px 60px rgba(26, 26, 46, 0.08), 0 4px 12px rgba(26, 26, 46, 0.04);
+    padding: 50px 60px;
+    border-radius: 4px;
+  }
+  .brand {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .brand-title {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    margin-top: 18px;
+  }
+  input[type="text"], input[type="email"], input[type="tel"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  button {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 16px 32px;
+    font-family: inherit;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  button:hover:not(:disabled) {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  button.secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .instructions {
+    background: var(--paper);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .instructions ul { padding-left: 20px; margin-top: 8px; }
+  .instructions li { margin: 6px 0; }
+  .level-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+  .question-box {
+    margin: 20px 0;
+    padding: 30px;
+    background: var(--paper);
+    border-radius: 4px;
+  }
+  .question-text {
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .timer {
+    font-family: 'Georgia', serif;
+    font-size: 64px;
+    text-align: center;
+    margin: 30px 0;
+    color: var(--ink);
+    font-weight: 300;
+    letter-spacing: -2px;
+  }
+  .timer.urgent { color: var(--accent); animation: pulse 0.8s ease infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .recording-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+  .rec-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1s ease infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .transcript {
+    background: white;
+    border: 1px dashed var(--line);
+    padding: 16px;
+    margin-top: 16px;
+    min-height: 60px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    border-radius: 2px;
+  }
+  .progress {
+    height: 4px;
+    background: var(--line);
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .final-screen {
+    text-align: center;
+    padding: 40px 0;
+  }
+  .final-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+  }
+  .hidden { display: none !important; }
+  .button-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .ornament {
+    text-align: center;
+    color: var(--accent);
+    font-size: 18px;
+    margin: 20px 0;
+    letter-spacing: 8px;
+  }
+  .warning {
+    background: #fef3e2;
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  @media (max-width: 600px) {
+    .container { padding: 30px 24px; margin: 20px auto; }
+    .brand-title { font-size: 24px; }
+    .timer { font-size: 48px; }
+    .question-text { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SCREEN 1: Welcome / Student Info -->
+  <div id="screen-welcome">
+    <div class="brand">
+      <div class="brand-title">Speaking Placement Test</div>
+      <div class="brand-sub">English Level Assessment</div>
+    </div>
+
+    <div class="instructions">
+      <strong>Welcome.</strong> This test evaluates your spoken English to determine your placement level.
+      <ul>
+        <li>You will <strong>hear questions spoken aloud</strong> and answer through your microphone.</li>
+        <li>Each question gives you <strong>60 seconds</strong> to answer (timer starts after the question is read).</li>
+        <li>You can replay each question once if needed.</li>
+        <li>Speak clearly. Your voice will be recorded for review.</li>
+        <li>Make sure you are in a quiet place and your speakers/headphones and microphone work.</li>
+      </ul>
+    </div>
+
+    <label for="student-name">Full Name</label>
+    <input type="text" id="student-name" placeholder="e.g., Sara Benali" required>
+
+    <label for="student-phone">Phone Number</label>
+    <input type="tel" id="student-phone" placeholder="e.g., 0555 12 34 56" required>
+
+    <label for="student-email">Email (optional)</label>
+    <input type="email" id="student-email" placeholder="you@example.com">
+
+    <button onclick="startMicCheck()">Begin Test →</button>
+  </div>
+
+  <!-- SCREEN 2: Microphone Check -->
+  <div id="screen-mic" class="hidden">
+    <h2>Microphone Check</h2>
+    <div class="ornament">· · · · ·</div>
+    <p style="text-align:center; color:var(--muted); margin:20px 0;">
+      We need to access your microphone to record your answers.
+    </p>
+    <div id="mic-status" style="text-align:center; padding:20px;">
+      <button onclick="requestMic()">Allow Microphone</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Question -->
+  <div id="screen-question" class="hidden">
+    <div class="progress-text">
+      Question <span id="q-num">1</span> of <span id="q-total">10</span>
+    </div>
+    <div class="progress">
+      <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+    </div>
+
+    <div class="level-tag" id="q-level">GQ — General Question</div>
+
+    <div class="question-box">
+      <div class="question-text" id="q-text">Loading question...</div>
+      <div id="speaking-indicator" style="margin-top:16px; font-size:13px; color:var(--accent); text-transform:uppercase; letter-spacing:2px; display:flex; align-items:center; gap:8px;">
+        <span class="speaker-icon">🔊</span>
+        <span id="speaking-status">Listen to the question...</span>
+      </div>
+      <button id="replay-btn" onclick="replayQuestion()" class="secondary" style="margin-top:14px; padding:8px 16px; font-size:12px;" disabled>↻ Replay Question</button>
+    </div>
+
+    <div class="timer" id="timer">60</div>
+
+    <div class="recording-indicator">
+      <div class="rec-dot"></div>
+      <span>Recording your answer</span>
+    </div>
+
+    <div class="transcript" id="transcript">Listening...</div>
+
+    <div class="button-row">
+      <button onclick="finishCurrentQuestion()">I'm Done — Next Question →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Final / Thank You -->
+  <div id="screen-final" class="hidden">
+    <div class="final-screen">
+      <div class="final-icon">✓</div>
+      <h2>Thank You</h2>
+      <div class="ornament">· · · · ·</div>
+      <p style="font-size:17px; line-height:1.7; margin: 20px 0; color:var(--ink);">
+        Your test has been submitted successfully.<br>
+        A teacher will review your responses and contact you<br>
+        with your placement level within <strong>48 hours</strong>.
+      </p>
+      <p style="color:var(--muted); margin-top:30px; font-size:14px;">
+        You may now close this window.
+      </p>
+      <details style="margin-top:40px; text-align:left; background:var(--paper); padding:20px; border-radius:4px;">
+        <summary style="cursor:pointer; color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:2px;">
+          For testing — view collected data
+        </summary>
+        <pre id="results-debug" style="margin-top:16px; font-size:11px; white-space:pre-wrap; background:white; padding:12px; border-radius:2px; max-height:400px; overflow:auto;"></pre>
+        <button onclick="downloadResults()" style="margin-top:10px;">Download Results JSON</button>
+      </details>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// QUESTION BANK — based on Amira's grading system
+// Levels progress: GQ → Pre-A1 → A1 → A1 Adv → A2 → A2 Adv → B1 → B1 Adv → B2
+// Students answer ALL questions (per Amira's spec)
+// ============================================================
+const QUESTIONS = [
+  { level: "GQ", levelLabel: "General Question", text: "Can you please introduce yourself?" },
+  { level: "GQ", levelLabel: "General Question", text: "What is a typical day for you? You can also describe someone you know — a brother, cousin, or co-worker." },
+  { level: "GQ", levelLabel: "General Question", text: "How was your last trip?" },
+
+  { level: "Pre-A1", levelLabel: "Pre-A1", text: "What time is it right now?" },
+  { level: "Pre-A1", levelLabel: "Pre-A1", text: "What is your favorite day of the week? Why?" },
+  { level: "Pre-A1", levelLabel: "Pre-A1", text: "What do you dislike?" },
+
+  { level: "A1", levelLabel: "A1", text: "Were you a good student in high school? What was your favorite subject?" },
+  { level: "A1", levelLabel: "A1", text: "Describe the physical appearance and personality of a person of your choice." },
+  { level: "A1", levelLabel: "A1", text: "What is your dream house? Describe it. Does it have a balcony? How big is it?" },
+
+  { level: "A1 Adv", levelLabel: "A1 Advanced", text: "What was the most exciting thing you did last summer?" },
+  { level: "A1 Adv", levelLabel: "A1 Advanced", text: "What is your brother, sister, cousin, or son doing right now?" },
+  { level: "A1 Adv", levelLabel: "A1 Advanced", text: "What will you do tomorrow?" },
+  { level: "A1 Adv", levelLabel: "A1 Advanced", text: "Which is bigger — Asia or Europe?" },
+
+  { level: "A2", levelLabel: "A2", text: "Which is better — living in the city or the countryside? Why?" },
+  { level: "A2", levelLabel: "A2", text: "What did you do on your last vacation?" },
+  { level: "A2", levelLabel: "A2", text: "Have you used English recently? When and where?" },
+  { level: "A2", levelLabel: "A2", text: "Has anyone visited you at home this month? (Teens: Has your teacher given any new assignments this week?)" },
+  { level: "A2", levelLabel: "A2", text: "I have a strong headache. What should I do?" },
+
+  { level: "A2 Adv", levelLabel: "A2 Advanced", text: "What were you doing at 7 p.m. last night?" },
+  { level: "A2 Adv", levelLabel: "A2 Advanced", text: "Did you use to play any sports in school? What did you play?" },
+  { level: "A2 Adv", levelLabel: "A2 Advanced", text: "How long have you lived in your current house?" },
+  { level: "A2 Adv", levelLabel: "A2 Advanced", text: "If you had a superpower, what would it be and why?" },
+  { level: "A2 Adv", levelLabel: "A2 Advanced", text: "What is your opinion on sharing your personal belongings?" },
+
+  { level: "B1", levelLabel: "B1", text: "Have you ever traveled to another country or wilaya? If so, where did you go, and what was it like?" },
+  { level: "B1", levelLabel: "B1", text: "What have you been doing recently to improve your health?" },
+  { level: "B1", levelLabel: "B1", text: "How is your country's national holiday celebrated? Try to use the passive voice." },
+  { level: "B1", levelLabel: "B1", text: "What could you do to improve your English skills faster?" },
+  { level: "B1", levelLabel: "B1", text: "What might happen if schools or workplaces were online-only in the future?" },
+  { level: "B1", levelLabel: "B1", text: "If you had more time, what hobby would you start?" },
+  { level: "B1", levelLabel: "B1", text: "You are at a restaurant, but the dish you ordered is not what you expected. How would you politely explain the problem to the waiter and ask for something else?" },
+
+  { level: "B1 Adv", levelLabel: "B1 Advanced", text: "Describe a situation where things didn't go as planned." },
+  { level: "B1 Adv", levelLabel: "B1 Advanced", text: "Tell me about a time when you did something even though it was difficult." },
+  { level: "B1 Adv", levelLabel: "B1 Advanced", text: "Why do you think it's important to save money? How does it impact your future plans?" },
+  { level: "B1 Adv", levelLabel: "B1 Advanced", text: "What will you be doing at this time next year?" },
+  { level: "B1 Adv", levelLabel: "B1 Advanced", text: "What will you have done five years from now?" },
+  { level: "B1 Adv", levelLabel: "B1 Advanced", text: "If you had invested in a specific stock in the past, what do you think your financial situation could have been? (Teens: If you had learned a new skill last summer, what would you have been able to do?)" },
+
+  { level: "B2", levelLabel: "B2", text: "If you had studied a different subject in university, how would your life be different now? (Teens: If you had gone to a different school, how would your friendships be different today?)" },
+  { level: "B2", levelLabel: "B2", text: "Can you tell me about a time when a friend or family member shared a funny or thought-provoking story with you? What did they say?" },
+  { level: "B2", levelLabel: "B2", text: "Your neighbor hasn't been seen in days. What might have happened? What could be going on?" },
+  { level: "B2", levelLabel: "B2", text: "Is there something you wish you had done differently this year?" },
+  { level: "B2", levelLabel: "B2", text: "Can you improve your speaking skills if you don't practice? Answer using 'unless'." },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const TIME_PER_QUESTION = 60;
+let currentIndex = 0;
+let timerInterval = null;
+let timeRemaining = TIME_PER_QUESTION;
+let questionStartTime = 0;
+let firstWordTime = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let recognition = null;
+let liveTranscript = "";
+let studentInfo = {};
+const results = [];
+
+// ============================================================
+// FLOW
+// ============================================================
+function startMicCheck() {
+  const name = document.getElementById('student-name').value.trim();
+  const phone = document.getElementById('student-phone').value.trim();
+  const email = document.getElementById('student-email').value.trim();
+  if (!name || !phone) {
+    alert('Please enter your name and phone number.');
+    return;
+  }
+  studentInfo = { name, phone, email, startedAt: new Date().toISOString() };
+  show('screen-mic');
+  // Auto-check browser compatibility
+  checkBrowserCompat();
+}
+
+function checkBrowserCompat() {
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua);
+  const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+  const hasSpeechRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const hasMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  let warningMsg = "";
+  if (isIOS && isSafari) {
+    warningMsg = "⚠️ For best results, please open this test in <strong>Google Chrome</strong> on a computer or Android phone. iPhone Safari does not support live transcription, but recording will still work.";
+  } else if (!hasSpeechRec) {
+    warningMsg = "⚠️ Your browser does not support live transcription. Recording will still work but auto-scoring will be limited. We recommend Google Chrome.";
+  } else if (!hasMic) {
+    warningMsg = "❌ Your browser does not support microphone recording. Please use Google Chrome.";
+  }
+  if (warningMsg) {
+    const statusEl = document.getElementById('mic-status');
+    statusEl.innerHTML = '<div class="warning" style="text-align:left; margin-bottom:20px;">' + warningMsg + '</div>' + statusEl.innerHTML;
+  }
+}
+
+async function requestMic() {
+  const statusEl = document.getElementById('mic-status');
+  statusEl.innerHTML = '<p style="color:var(--muted);">Requesting microphone access...</p>';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    statusEl.innerHTML = '<div class="warning">Your browser does not support microphone recording. <br><br><strong>Note for iPhone users:</strong> Microphone access only works when the page is opened from a website (HTTPS), not from the Files app. Please use Google Chrome on a computer.</div>';
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    window.__micStream = stream;
+    statusEl.innerHTML = '<p style="color:var(--success); font-size:16px;">✓ Microphone ready</p><button onclick="startTest()">Start Test →</button>';
+  } catch (err) {
+    let msg = 'Microphone access failed.';
+    if (err.name === 'NotAllowedError') msg = 'You denied microphone access. Please allow it in your browser settings and refresh.';
+    else if (err.name === 'NotFoundError') msg = 'No microphone was found on your device.';
+    else if (err.name === 'NotReadableError') msg = 'Your microphone is being used by another app. Close other apps and try again.';
+    else msg = 'Microphone error: ' + err.name + ' — ' + err.message;
+    statusEl.innerHTML = '<div class="warning">' + msg + '</div><button onclick="requestMic()">Try Again</button>';
+  }
+}
+
+function startTest() {
+  document.getElementById('q-total').textContent = QUESTIONS.length;
+  show('screen-question');
+  loadQuestion(0);
+}
+
+function loadQuestion(index) {
+  if (index >= QUESTIONS.length) { finishTest(); return; }
+  const q = QUESTIONS[index];
+  document.getElementById('q-num').textContent = index + 1;
+  document.getElementById('q-level').textContent = q.level + " — " + q.levelLabel;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress-fill').style.width = ((index) / QUESTIONS.length * 100) + '%';
+  document.getElementById('transcript').textContent = "Waiting for question...";
+  document.getElementById('speaking-status').textContent = "Listen to the question...";
+  document.getElementById('replay-btn').disabled = true;
+  liveTranscript = "";
+  firstWordTime = null;
+  timeRemaining = TIME_PER_QUESTION;
+  updateTimerDisplay();
+  // Speak the question, THEN start the timer + recording
+  speakQuestion(q.text, () => {
+    document.getElementById('speaking-status').textContent = "Now answer — recording...";
+    document.getElementById('replay-btn').disabled = false;
+    document.getElementById('transcript').textContent = "Listening...";
+    questionStartTime = Date.now();
+    startRecording();
+    startSpeechRecognition();
+    startTimer();
+  });
+}
+
+// ============================================================
+// TEXT-TO-SPEECH (reads questions aloud)
+// ============================================================
+let currentUtterance = null;
+function speakQuestion(text, onDone) {
+  if (!('speechSynthesis' in window)) {
+    // Fallback: no TTS available
+    if (onDone) onDone();
+    return;
+  }
+  // Cancel any ongoing speech
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.95;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+  // Try to pick a clear English voice
+  const voices = window.speechSynthesis.getVoices();
+  const englishVoice = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
+                    || voices.find(v => v.lang.startsWith('en'));
+  if (englishVoice) utter.voice = englishVoice;
+  utter.onend = () => { if (onDone) onDone(); };
+  utter.onerror = () => { if (onDone) onDone(); };
+  currentUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+function replayQuestion() {
+  // Allow replay only before the student has spoken
+  const q = QUESTIONS[currentIndex];
+  if (!q) return;
+  document.getElementById('replay-btn').disabled = true;
+  document.getElementById('speaking-status').textContent = "Replaying question...";
+  // Pause timer during replay
+  if (timerInterval) clearInterval(timerInterval);
+  speakQuestion(q.text, () => {
+    document.getElementById('speaking-status').textContent = "Now answer — recording...";
+    document.getElementById('replay-btn').disabled = false;
+    startTimer();
+  });
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      finishCurrentQuestion();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const t = document.getElementById('timer');
+  t.textContent = timeRemaining;
+  t.classList.toggle('urgent', timeRemaining <= 10);
+}
+
+function startRecording() {
+  audioChunks = [];
+  if (!window.__micStream) return;
+  try {
+    mediaRecorder = new MediaRecorder(window.__micStream);
+    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+    mediaRecorder.start();
+  } catch (e) { console.warn("Recording error:", e); }
+}
+
+function stopRecording() {
+  return new Promise((resolve) => {
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') { resolve(null); return; }
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(audioChunks, { type: 'audio/webm' });
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.readAsDataURL(blob);
+    };
+    mediaRecorder.stop();
+  });
+}
+
+function startSpeechRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    document.getElementById('transcript').textContent = "(Live transcription not available in this browser. Recording still works.)";
+    return;
+  }
+  try {
+    recognition = new SR();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+    recognition.onresult = (event) => {
+      let interim = "";
+      let final = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) final += transcript;
+        else interim += transcript;
+      }
+      if ((final || interim) && firstWordTime === null) {
+        firstWordTime = Date.now() - questionStartTime;
+      }
+      if (final) liveTranscript += final;
+      document.getElementById('transcript').textContent = (liveTranscript + interim).trim() || "Listening...";
+    };
+    recognition.onerror = (e) => console.warn("Speech recognition error:", e.error);
+    recognition.start();
+  } catch (e) { console.warn("Speech rec init failed:", e); }
+}
+
+function stopSpeechRecognition() {
+  if (recognition) {
+    try { recognition.stop(); } catch (e) {}
+    recognition = null;
+  }
+}
+
+async function finishCurrentQuestion() {
+  if (timerInterval) clearInterval(timerInterval);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  stopSpeechRecognition();
+  const audioData = await stopRecording();
+  const elapsed = Math.round((Date.now() - questionStartTime) / 1000);
+  const q = QUESTIONS[currentIndex];
+
+  const autoScores = autoScore(liveTranscript.trim(), q.level, firstWordTime);
+
+  results.push({
+    questionNumber: currentIndex + 1,
+    level: q.level,
+    question: q.text,
+    transcript: liveTranscript.trim(),
+    timeUsedSeconds: elapsed,
+    reactionTimeMs: firstWordTime,
+    audioBase64: audioData,
+    autoScores: autoScores
+  });
+
+  currentIndex++;
+  if (currentIndex >= QUESTIONS.length) finishTest();
+  else loadQuestion(currentIndex);
+}
+
+// ============================================================
+// AUTO-SCORING (rough heuristic, teacher confirms pronunciation)
+// ============================================================
+function autoScore(transcript, level, reactionMs) {
+  const words = transcript.split(/\s+/).filter(Boolean);
+  const wordCount = words.length;
+  const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z]/g,''))).size;
+  const lexicalDiversity = wordCount > 0 ? uniqueWords / wordCount : 0;
+  const sentences = transcript.split(/[.!?]+/).filter(s => s.trim().length > 0);
+  const avgSentenceLength = sentences.length > 0 ? wordCount / sentences.length : 0;
+
+  // Reaction time score: faster = better, but not too fast (cheating)
+  let reactionScore = 0;
+  if (reactionMs !== null) {
+    if (reactionMs < 8000) reactionScore = 0.5;
+    else if (reactionMs < 15000) reactionScore = 0.25;
+    else reactionScore = 0;
+  }
+
+  // Grammar/syntax rough heuristic based on length and diversity
+  let grammarScore = 0, syntaxScore = 0;
+  if (wordCount === 0) { grammarScore = 0; syntaxScore = 0; }
+  else if (wordCount < 8) { grammarScore = 0.25; syntaxScore = 0.25; }
+  else if (wordCount < 20) { grammarScore = 0.5; syntaxScore = 0.5; }
+  else if (lexicalDiversity > 0.6 && avgSentenceLength > 6) { grammarScore = 1.0; syntaxScore = 1.0; }
+  else { grammarScore = 0.75; syntaxScore = 0.75; }
+
+  return {
+    wordCount,
+    uniqueWords,
+    lexicalDiversity: +lexicalDiversity.toFixed(2),
+    avgSentenceLength: +avgSentenceLength.toFixed(1),
+    grammarAuto: grammarScore,
+    syntaxAuto: syntaxScore,
+    reactionScore: reactionScore,
+    pronunciationAuto: null,  // teacher fills in
+    totalAuto: +(grammarScore + syntaxScore + reactionScore).toFixed(2),
+    needsTeacherReview: true
+  };
+}
+
+function finishTest() {
+  if (window.__micStream) window.__micStream.getTracks().forEach(t => t.stop());
+  show('screen-final');
+  const payload = {
+    student: studentInfo,
+    completedAt: new Date().toISOString(),
+    answers: results.map(r => ({
+      ...r,
+      audioBase64: r.audioBase64 ? '[audio data ' + Math.round(r.audioBase64.length / 1024) + ' KB]' : null
+    }))
+  };
+  document.getElementById('results-debug').textContent = JSON.stringify(payload, null, 2);
+  // Save to localStorage as backup for prototype
+  try {
+    const fullPayload = { student: studentInfo, completedAt: payload.completedAt, answers: results };
+    localStorage.setItem('lastTestResults', JSON.stringify(fullPayload));
+  } catch (e) { console.warn("LocalStorage save failed:", e); }
+}
+
+function downloadResults() {
+  const data = localStorage.getItem('lastTestResults');
+  if (!data) { alert('No results to download.'); return; }
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (studentInfo.name || 'test') + '_results.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function show(id) {
+  ['screen-welcome', 'screen-mic', 'screen-question', 'screen-final'].forEach(s => {
+    document.getElementById(s).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// Preload speech synthesis voices (Chrome loads them asynchronously)
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  window.speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
